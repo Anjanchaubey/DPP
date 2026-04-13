@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPP - AI Practice Problems</title>
+<link rel="icon" type="image/png" href="icon.png?v=2">
+<link rel="shortcut icon" type="image/png" href="icon.png?v=2">
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="120x120" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="152x152" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="167x167" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="1024x1024" href="icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DPP">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#006d77">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://js.puter.com/v2/"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & TOKENS ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:dark;
+  --bg:#0f0f1e;
+  --s1:#1a1a2e;
+  --s2:#25254a;
+  --s3:#2d2d5f;
+  --s4:#353570;
+  --b1:#3d3d7a;
+  --b2:#4a4a8a;
+  --b3:#5a5a9a;
+  --t1:#f0f0ff;
+  --t2:#c9c9e0;
+  --t3:#9999b0;
+  --a:#6366f1;
+  --a2:#818cf8;
+  --a3:#c7d2fe;
+  --on-a:#ffffff;
+  --ag:rgba(99,102,241,.15);
+  --ah:rgba(99,102,241,.08);
+  --g:#10b981;
+  --gs:rgba(16,185,129,.12);
+  --gb:rgba(16,185,129,.25);
+  --r:#ef4444;
+  --rs:rgba(239,68,68,.12);
+  --rb:rgba(239,68,68,.25);
+  --am:#f59e0b;
+  --ams:rgba(245,158,11,.12);
+  --amb:rgba(245,158,11,.25);
+  --bl:#06b6d4;
+  --blue:#06b6d4;
+  --bls:rgba(6,182,212,.12);
+  --pi:#ec4899;
+  --pink:#ec4899;
+  --shadow:0 20px 60px rgba(0,0,0,.4);
+  --shadow-sm:0 8px 24px rgba(0,0,0,.25);
+  --r8:12px;--r12:14px;--r16:16px;--r20:20px;--r100:100px;
+}
+
+:root[data-scheme="light"]{
+  color-scheme:light;
+  --bg:#f2e6c8;
+  --s1:#ffffff;
+  --s2:#f6ede1;
+  --s3:#efe6d8;
+  --s4:#e8dfd2;
+  --b1:#dfe1ed;
+  --b2:#d4d7e6;
+  --b3:#bfc4d8;
+  --t1:#1a1a2e;
+  --t2:#4a4a6a;
+  --t3:#7a7a9a;
+  --ag:rgba(99,102,241,.1);
+  --ah:rgba(99,102,241,.06);
+  --shadow:0 20px 50px rgba(0,0,0,.08);
+  --shadow-sm:0 8px 20px rgba(0,0,0,.06);
+  --on-a:#ffffff;
+}
+:root[data-tone="sage"]{--a:#06b6d4;--a2:#22d3ee;--a3:#cffafe}
+:root[data-tone="rose"]{--a:#ec4899;--a2:#f472b6;--a3:#fce7f3;--ag:rgba(236,72,153,.15);--ah:rgba(236,72,153,.08)}
+:root[data-tone="cyan"]{--a:#06b6d4;--a2:#22d3ee;--a3:#cffafe;--ag:rgba(6,182,212,.15);--ah:rgba(6,182,212,.08)}
+:root[data-tone="sun"]{--a:#f59e0b;--a2:#fbbf24;--a3:#fef3c7;--ag:rgba(245,158,11,.15);--ah:rgba(245,158,11,.08)}
+
+html,body{height:100%;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;color:var(--t1);background:var(--bg);overflow:hidden}
+
+/* Noise texture overlay */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.03),transparent 34%),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(180deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:auto,28px 28px,28px 28px;opacity:.35;
+}
+
+/* ── AUTH SCREEN ─────────────────────────────────── */
+#screen-auth{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);overflow:hidden;
+}
+
+/* ── SPLASH SCREEN ─────────────────────────────────── */
+#splash-screen{
+  position:fixed;inset:0;z-index:200;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--bg) 0%,var(--s2) 100%);
+  animation:fadeOut 0.5s ease 2s forwards;
+}
+#splash-screen.hidden{
+  display:none;
+}
+.splash-logo{
+  width:120px;height:120px;border-radius:24px;
+  box-shadow:var(--shadow),0 0 60px rgba(99,102,241,.4);
+  animation:splashPulse 2s ease-in-out;
+  margin-bottom:32px;
+}
+.splash-title{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:36px;font-weight:800;
+  letter-spacing:-1px;color:var(--t1);margin-bottom:12px;
+  animation:splashFadeIn 0.8s ease 0.3s both;
+}
+.splash-subtitle{
+  font-size:16px;color:var(--t2);font-weight:500;
+  animation:splashFadeIn 0.8s ease 0.5s both;
+}
+.splash-loader{
+  width:40px;height:40px;border:3px solid rgba(99,102,241,.2);
+  border-top-color:var(--a);border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-top:40px;
+}
+@keyframes splashPulse{
+  0%{transform:scale(0.8);opacity:0}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes splashFadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeOut{
+  to{opacity:0;pointer-events:none}
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* ── AUTH SCREEN ─────────────────────────────────── */.auth-blobs{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.abl{display:none;position:absolute;border-radius:50%;filter:none;opacity:0;animation:none}
+.abl1{width:500px;height:500px;background:radial-gradient(circle,var(--a),transparent 70%);top:-100px;left:-100px;animation-delay:0s}
+.abl2{width:400px;height:400px;background:radial-gradient(circle,var(--pi),transparent 70%);bottom:-80px;right:-80px;animation-delay:-3s}
+.abl3{width:300px;height:300px;background:radial-gradient(circle,var(--bl),transparent 70%);top:40%;left:60%;animation-delay:-6s}
+@keyframes blobFloat{0%,100%{transform:scale(1) translate(0,0)}33%{transform:scale(1.1) translate(30px,-20px)}66%{transform:scale(.95) translate(-20px,30px)}}
+
+.auth-card{
+  position:relative;z-index:1;
+  background:color-mix(in srgb,var(--s1) 98%,transparent);backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,.1);border-radius:var(--r20);
+  padding:56px 48px;width:100%;max-width:440px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.auth-logo-wrap{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.auth-mark{
+  width:48px;height:48px;background:linear-gradient(135deg,var(--a),var(--a2));border-radius:var(--r12);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#fff;
+  box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.3);
+}
+.auth-name{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.5px;color:var(--t1)}
+.auth-tagline{font-size:15px;color:var(--t2);margin-bottom:32px;line-height:1.6}
+.auth-feats{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.af{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--t2)}
+.af-icon{width:36px;height:36px;border-radius:var(--r12);background:var(--ag);border:1px solid rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--a)}
+.google-btn{
+  width:100%;padding:14px 20px;
+  background:var(--a);border:none;border-radius:var(--r12);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+  color:#fff;cursor:pointer;transition:all .3s cubic-bezier(.23,1,.320,1);
+  box-shadow:var(--shadow-sm),0 0 30px rgba(99,102,241,.3);
+}
+.google-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow),0 0 40px rgba(99,102,241,.4);background:var(--a2)}
+.google-btn:active{transform:translateY(-1px)}
+.goog-svg{width:20px;height:20px;flex-shrink:0}
+.auth-err{margin-top:14px;padding:10px 14px;background:var(--rs);border:1px solid var(--rb);border-radius:var(--r8);font-size:13px;color:var(--r);display:none}
+
+/* ── APP SHELL ───────────────────────────────────── */
+#app-shell{display:none;height:100vh;position:relative;z-index:1}
+.app-layout{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ─────────────────────────────────────── */
+#sidebar{
+  width:280px;flex-shrink:0;height:100%;background:var(--s1);
+  border-right:1px solid rgba(99,102,241,.1);display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.sb-top{padding:24px 18px 20px;border-bottom:1px solid rgba(99,102,241,.1)}
+.sb-logo{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:0 4px}
+.sb-mark{
+  width:40px;height:40px;background:linear-gradient(135deg,var(--a),var(--a2));border-radius:var(--r12);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#fff;
+  box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.3);
+}
+.sb-logotxt{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.5px;color:var(--t1)}
+.sb-new{
+  width:100%;padding:12px 16px;
+  background:linear-gradient(135deg,var(--a),var(--a2));border:none;border-radius:var(--r12);
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:#fff;
+  cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.2);
+}
+.sb-new:hover{transform:translateY(-2px);box-shadow:var(--shadow),0 0 30px rgba(99,102,241,.4)}
+.sb-new:active{transform:translateY(0)}
+.sb-new-ico{font-size:16px;line-height:1}
+
+.sb-mid{flex:1;overflow-y:auto;padding:14px 12px;scrollbar-width:thin;scrollbar-color:var(--b2) transparent}
+.sb-mid::-webkit-scrollbar{width:3px}
+.sb-mid::-webkit-scrollbar-thumb{background:var(--b2);border-radius:4px}
+.sb-section{font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);padding:0 4px;margin-bottom:8px}
+
+.dpp-item{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--r12);
+  cursor:pointer;transition:all .2s cubic-bezier(.23,1,.320,1);border:1px solid transparent;margin-bottom:5px;
+  position:relative;background:rgba(99,102,241,0);
+}
+.dpp-item:hover{background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.2)}
+.dpp-item.active{background:var(--ag);border-color:var(--a);box-shadow:inset 0 0 0 1px rgba(99,102,241,.2)}
+.dpp-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:2px;background:var(--a)}
+.dpp-info{flex:1;min-width:0}
+.dpp-name{font-size:13px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.dpp-meta{font-size:11px;color:var(--t3);margin-top:2px;display:flex;align-items:center;gap:5px}
+.dpp-del{
+  width:24px;height:24px;border-radius:6px;background:none;border:none;
+  color:var(--t3);cursor:pointer;display:none;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;transition:all .15s;
+}
+.dpp-item:hover .dpp-del{display:flex}
+.dpp-del:hover{background:rgba(239,68,68,.15);color:var(--r)}
+
+.sb-empty{padding:28px 12px;text-align:center;color:var(--t3);font-size:13px;line-height:1.8}
+.sb-empty-ico{font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:10px;opacity:.6}
+
+.sb-foot{padding:16px 14px;border-top:1px solid rgba(99,102,241,.1)}
+.sb-user{display:flex;align-items:center;gap:11px;padding:10px 10px;border-radius:var(--r12);cursor:pointer;transition:all .2s;border:1px solid transparent;margin-bottom:8px}
+.sb-user:hover{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.2)}
+.sb-av{width:36px;height:36px;border-radius:50%;border:2px solid rgba(99,102,241,.2);flex-shrink:0;background:var(--s2)}
+.sb-uname{font-size:13px;font-weight:600;color:var(--t1);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.sb-uemail{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.sb-so{
+  width:100%;padding:9px 12px;background:none;border:1.5px solid rgba(99,102,241,.2);
+  border-radius:var(--r12);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  color:var(--t2);cursor:pointer;transition:all .2s;
+}
+.sb-so:hover{border-color:var(--r);color:var(--r);background:rgba(239,68,68,.08)}
+
+/* ── MAIN AREA ───────────────────────────────────── */
+#main-area{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.view{display:none;flex:1;flex-direction:column;height:100%}
+.view.active{display:flex}
+
+/* ── VIEW: HOME ──────────────────────────────────── */
+#view-home{position:relative;overflow:hidden}
+.home-bg{position:absolute;inset:0;pointer-events:none}
+.home-glow{display:none}
+
+.chat-area{flex:1;overflow-y:auto;padding:24px 32px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:var(--b2) transparent}
+.chat-area::-webkit-scrollbar{width:4px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--b2);border-radius:4px}
+
+.cmsg{display:flex;gap:12px;animation:msgIn .25s ease forwards}
+.cmsg.bot{flex-direction:row}
+.cmsg.user{flex-direction:row-reverse}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.cmsg-av{
+  width:40px;height:40px;border-radius:var(--r12);flex-shrink:0;margin-top:2px;
+  background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fff;
+  box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.2);
+}
+.cmsg.user .cmsg-av{background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.3);box-shadow:none}
+
+.cbubble{
+  max-width:80%;padding:13px 16px;border-radius:var(--r16);font-size:14px;line-height:1.7;box-shadow:var(--shadow-sm);
+}
+.cmsg.bot .cbubble{background:var(--s2);border:1px solid rgba(99,102,241,.1)}
+.cmsg.user .cbubble{background:var(--a);color:#fff;border:none;box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.2)}
+
+.typing{display:flex;gap:6px;padding:6px 4px;align-items:center}
+.typing i{width:7px;height:7px;background:var(--a);border-radius:50%;animation:tp 1.4s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* Drop zone */
+.drop-wrap{padding:0 32px;flex-shrink:0}
+.dropzone{
+  border:2px dashed rgba(99,102,241,.3);border-radius:var(--r16);
+  padding:20px 24px;cursor:pointer;transition:all .3s;
+  background:rgba(99,102,241,.05);display:flex;align-items:center;gap:16px;
+}
+.dropzone:hover,.dropzone.over{border-color:var(--a);background:var(--ag);box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.1)}
+.dz-ico{width:44px;height:44px;border-radius:var(--r12);background:var(--ag);border:1.5px solid rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.dz-txt strong{display:block;font-size:14px;font-weight:700;margin-bottom:3px;color:var(--t1)}
+.dz-txt span{font-size:12px;color:var(--t3)}
+.dz-btn{margin-left:auto;padding:10px 20px;background:var(--a);border:none;border-radius:var(--r12);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:#fff;cursor:pointer;flex-shrink:0;transition:all .2s;box-shadow:var(--shadow-sm),0 0 15px rgba(99,102,241,.2)}
+.dz-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow),0 0 25px rgba(99,102,241,.3);background:var(--a2)}
+
+/* Input bar */
+.home-input{padding:20px 32px 28px;flex-shrink:0}
+.input-box{
+  display:flex;align-items:flex-end;gap:12px;
+  background:var(--s2);border:1.5px solid rgba(99,102,241,.2);
+  border-radius:var(--r16);padding:12px 12px 12px 20px;
+  transition:all .3s;
+  box-shadow:var(--shadow-sm),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.input-box:focus-within{border-color:var(--a);box-shadow:var(--shadow-sm),0 0 0 3px var(--ag),inset 0 0 0 1px rgba(255,255,255,.1)}
+#chatinput{
+  flex:1;background:none;border:none;outline:none;resize:none;
+  color:var(--t1);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;
+  max-height:130px;min-height:22px;overflow-y:auto;
+}
+#chatinput::placeholder{color:var(--t3)}
+.sendbtn{
+  width:40px;height:40px;background:linear-gradient(135deg,var(--a),var(--a2));border:none;border-radius:var(--r12);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:18px;transition:all .3s;flex-shrink:0;box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.2);
+}
+.sendbtn:hover{transform:translateY(-2px);box-shadow:var(--shadow),0 0 30px rgba(99,102,241,.4)}
+.sendbtn:active{transform:translateY(0)}
+.sendbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:7px 14px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:var(--r100);font-size:12px;font-weight:600;color:var(--t1);cursor:pointer;transition:all .2s;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip:hover{border-color:var(--a);background:var(--ag);color:var(--a)}
+
+/* ── VIEW: LOADING ───────────────────────────────── */
+#view-loading{align-items:center;justify-content:center;gap:28px;background:var(--bg)}
+.ld-orb{
+  width:80px;height:80px;border-radius:50%;position:relative;
+  background:conic-gradient(from 0deg,var(--a),var(--pi),var(--a));
+  animation:orbSpin 3s linear infinite;filter:drop-shadow(0 0 20px rgba(99,102,241,.3));
+}
+.ld-orb::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.ld-orb::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(99,102,241,.2);animation:orbPing 2.5s ease-in-out infinite}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbPing{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.2);opacity:0}}
+.ld-title{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:var(--t1)}
+.ld-step{font-size:14px;color:var(--t2);font-family:'DM Sans',sans-serif;min-height:22px;font-weight:500}
+.ld-track{width:280px;height:4px;background:rgba(99,102,241,.1);border-radius:4px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--a),var(--a2));border-radius:4px;width:0%;transition:width .6s cubic-bezier(.23,1,.320,1)}
+
+/* ── VIEW: QUIZ ──────────────────────────────────── */
+#view-quiz{overflow:hidden}
+.qhdr{
+  display:flex;align-items:center;padding:0 20px;height:52px;
+  border-bottom:1px solid var(--b1);background:var(--s1);flex-shrink:0;gap:12px;
+}
+.qback{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;
+  background:none;border:1px solid var(--b2);border-radius:var(--r8);
+  color:var(--t2);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .12s;
+}
+.qback:hover{border-color:var(--b3);color:var(--t1)}
+.qtitle{flex:1;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.qprog{
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
+  color:var(--t2);background:var(--s2);padding:4px 10px;border-radius:var(--r100);
+  border:1px solid var(--b1);
+}
+.timer{
+  display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+  font-size:14px;font-weight:700;background:rgba(239,68,68,.1);padding:8px 14px;
+  border-radius:var(--r12);border:1px solid rgba(239,68,68,.2);color:var(--r);
+}
+.timer-ico{font-size:14px}
+.subm-btn{
+  padding:10px 20px;background:linear-gradient(135deg,var(--a),var(--a2));border:none;border-radius:var(--r12);
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .3s;box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.2);
+}
+.subm-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow),0 0 30px rgba(99,102,241,.4)}
+.subm-btn:active{transform:translateY(0)}
+
+/* Question Main */
+.qmain{flex:1;overflow-y:auto;padding:28px 32px;display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:rgba(99,102,241,.2) transparent}
+.qmain::-webkit-scrollbar{width:5px}
+.qmain::-webkit-scrollbar-thumb{background:rgba(99,102,241,.2);border-radius:4px}
+
+.qcard{background:var(--s2);border:1px solid rgba(99,102,241,.15);border-radius:var(--r16);padding:26px 28px;box-shadow:var(--shadow-sm)}
+.qcard-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.qnum{
+  width:36px;height:36px;border-radius:var(--r12);background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(99,102,241,.1));border:1px solid rgba(99,102,241,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--a);flex-shrink:0;
+}
+.dbadge{
+  padding:4px 10px;border-radius:var(--r100);font-size:10.5px;font-weight:700;
+  letter-spacing:.8px;text-transform:uppercase;
+}
+.dE{background:rgba(16,185,129,.15);color:var(--g);border:1px solid rgba(16,185,129,.3)}
+.dM{background:rgba(245,158,11,.15);color:var(--am);border:1px solid rgba(245,158,11,.3)}
+.dH{background:rgba(239,68,68,.15);color:var(--r);border:1px solid rgba(239,68,68,.3)}
+.subj-pill{padding:4px 11px;border-radius:var(--r100);font-size:10.5px;font-weight:700;background:var(--ag);color:var(--a);border:1px solid rgba(99,102,241,.2)}
+.qcard-right{margin-left:auto;display:flex;gap:8px}
+.iico{
+  min-width:36px;height:32px;padding:0 10px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:var(--r12);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--t2);transition:all .2s;
+}
+.iico:hover{border-color:var(--a);color:var(--a);background:var(--ag)}
+.iico.bk{border-color:rgba(245,158,11,.3);color:var(--am);background:rgba(245,158,11,.1)}
+
+.qtxt{font-size:18px;line-height:1.8;color:var(--t1);font-weight:500}
+.qtxt mjx-container,.ot mjx-container,.sc-qtxt mjx-container,.sc-opt mjx-container,.sc-sol mjx-container{font-size:1.08em}
+
+/* Options */
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  display:flex;align-items:center;gap:0;
+  border:1.5px solid rgba(99,102,241,.15);border-radius:var(--r16);
+  overflow:hidden;cursor:pointer;transition:all .2s cubic-bezier(.23,1,.320,1);
+  background:rgba(99,102,241,.05);
+  animation:optIn .2s ease both;
+}
+.opt:nth-child(1){animation-delay:.05s}
+.opt:nth-child(2){animation-delay:.10s}
+.opt:nth-child(3){animation-delay:.15s}
+.opt:nth-child(4){animation-delay:.20s}
+@keyframes optIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.opt:hover{border-color:rgba(99,102,241,.3);background:rgba(99,102,241,.12)}
+.opt.sel{border-color:var(--a);background:var(--ag);box-shadow:inset 0 0 0 1px rgba(99,102,241,.3), 0 0 20px rgba(99,102,241,.15)}
+.opt.iscor{border-color:var(--g);background:rgba(16,185,129,.15);box-shadow:inset 0 0 0 1px rgba(16,185,129,.3)}
+.opt.iswrg{border-color:var(--r);background:rgba(239,68,68,.15);box-shadow:inset 0 0 0 1px rgba(239,68,68,.3)}
+.opt.revcor{border-color:var(--g);background:rgba(16,185,129,.15)}
+
+.on{
+  width:48px;height:56px;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+  color:var(--t3);border-right:1.5px solid var(--b1);
+  background:var(--s3);flex-shrink:0;transition:all .15s;
+}
+.opt.sel .on{background:var(--ag);color:var(--a);border-color:var(--b2)}
+.opt.iscor .on,.opt.revcor .on{background:var(--gs);color:var(--g);border-color:var(--gb)}
+.opt.iswrg .on{background:var(--rs);color:var(--r);border-color:var(--rb)}
+
+.ol{width:34px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--t3);flex-shrink:0}
+.ot{flex:1;padding:14px 16px;font-size:16px;line-height:1.6;color:var(--t1)}
+.ora{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--b2);
+  margin-right:14px;flex-shrink:0;transition:all .15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.opt.sel .ora{border-color:var(--a);background:var(--a)}
+.opt.iscor .ora,.opt.revcor .ora{border-color:var(--g);background:var(--g)}
+.opt.iswrg .ora{border-color:var(--r);background:var(--r)}
+.ora-d{width:7px;height:7px;border-radius:50%;background:#fff;display:none}
+.opt.sel .ora-d,.opt.iscor .ora-d,.opt.iswrg .ora-d,.opt.revcor .ora-d{display:block}
+
+/* Quiz nav */
+.qnav{
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  padding:14px 28px;border-top:1px solid var(--b1);background:var(--s1);flex-shrink:0;
+}
+.navbtn{
+  padding:8px 20px;border:1.5px solid var(--b2);border-radius:var(--r8);
+  background:var(--s2);color:var(--t1);font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;
+}
+.navbtn:hover{border-color:var(--b3);background:var(--s3)}
+.navbtn:disabled{opacity:.3;cursor:not-allowed}
+.navbtn.primary{background:var(--a);border-color:var(--a);box-shadow:var(--shadow-sm)}
+.navbtn.primary:hover{background:var(--a2);border-color:var(--a2);box-shadow:var(--shadow-sm)}
+
+/* Quiz sidebar */
+.qside{
+  width:252px;flex-shrink:0;border-left:1px solid var(--b1);background:var(--s1);
+  overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;scrollbar-color:var(--b1) transparent;
+}
+
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.statbox{
+  padding:10px 12px;border-radius:var(--r12);border:1.5px solid var(--b1);
+}
+.statbox.cor{border-color:var(--gb);background:var(--gs)}
+.statbox.wrg{border-color:var(--rb);background:var(--rs)}
+.statbox.skp{border-color:var(--b2);background:var(--s2);grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.stn{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700}
+.statbox.cor .stn{color:var(--g)}
+.statbox.wrg .stn{color:var(--r)}
+.statbox.skp .stn{color:var(--t1)}
+.stl{font-size:11px;color:var(--t3);font-weight:500;margin-top:2px}
+
+.qdiv{height:1px;background:var(--b1);margin:2px 0}
+
+.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.qgi{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--r8);border:1.5px solid var(--b1);
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  color:var(--t3);cursor:pointer;transition:all .12s;background:var(--s2);
+}
+.qgi:hover{border-color:var(--b3);color:var(--t1)}
+.qgi.cur{border-color:var(--a);background:var(--a);color:#fff}
+.qgi.ans{border-color:var(--gb);background:var(--gs);color:var(--g)}
+.qgi.wng{border-color:var(--rb);background:var(--rs);color:var(--r)}
+
+.qlgd{display:flex;flex-direction:column;gap:5px}
+.lgi{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t3)}
+.lgd{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.lgd-cur{background:var(--a)}
+.lgd-ans{background:var(--g)}
+.lgd-una{background:var(--s3);border:1px solid var(--b2)}
+
+/* ── VIEW: RESULTS ───────────────────────────────── */
+#view-results{overflow:hidden}
+.rhdr{
+  display:flex;align-items:center;padding:0 24px;height:52px;
+  border-bottom:1px solid var(--b1);background:var(--s1);flex-shrink:0;gap:10px;
+}
+.rhdr-title{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;letter-spacing:0}
+.rtitle-mark{width:26px;height:26px;background:var(--a);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:#fff}
+.ndpp-btn{
+  margin-left:auto;padding:6px 16px;background:none;
+  border:1.5px solid var(--a);border-radius:var(--r8);
+  color:var(--a2);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .12s;
+}
+.ndpp-btn:hover{background:var(--ag)}
+
+.rbody{flex:1;overflow-y:auto;padding:24px;scrollbar-width:thin;scrollbar-color:var(--b1) transparent}
+.rbody::-webkit-scrollbar{width:5px}
+.rbody::-webkit-scrollbar-thumb{background:var(--b1);border-radius:4px}
+.rinner{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.shero{
+  background:var(--s2);border:1px solid var(--b1);border-radius:var(--r20);
+  padding:28px 32px;display:flex;align-items:center;gap:28px;
+  background:linear-gradient(135deg,var(--s2) 0%,var(--s3) 100%);
+  position:relative;overflow:hidden;
+}
+.shero::before{display:none}
+.sring{
+  width:100px;height:100px;border-radius:50%;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+}
+.sring-svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.sring-track{fill:none;stroke:var(--s4);stroke-width:6}
+.sring-fill{fill:none;stroke:var(--a);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s ease;stroke-dasharray:251.2;stroke-dashoffset:251.2}
+.sring-pct{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--a);position:relative;z-index:1}
+.sring-lbl{font-size:10px;color:var(--t3);position:relative;z-index:1;margin-top:1px}
+
+.sstats{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ss{padding:12px 14px;border-radius:var(--r12);border:1.5px solid var(--b1);background:var(--s3)}
+.ss-n{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;line-height:1}
+.ss-l{font-size:11px;color:var(--t3);font-weight:500;margin-top:4px}
+.ss.sc .ss-n{color:var(--g)}
+.ss.sw .ss-n{color:var(--r)}
+.ss.sk .ss-n{color:var(--t2)}
+.ss.st .ss-n{color:var(--a2)}
+
+.sgrade{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:0;margin-bottom:4px}
+.ssub{font-size:13px;color:var(--t2)}
+
+.soln-hdr{display:flex;align-items:center;justify-content:space-between}
+.soln-hdr-t{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;letter-spacing:0}
+.sfilt{display:flex;gap:6px}
+.sfbtn{
+  padding:5px 12px;border:1.5px solid var(--b2);border-radius:var(--r100);
+  background:none;color:var(--t3);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;
+  cursor:pointer;transition:all .12s;
+}
+.sfbtn:hover,.sfbtn.on{border-color:var(--a);color:var(--a2);background:var(--ah)}
+
+.sc-card{
+  background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--r16);
+  overflow:hidden;transition:border-color .12s;
+}
+.sc-card.cor{border-left:3px solid var(--g)}
+.sc-card.wrg{border-left:3px solid var(--r)}
+.sc-card.skp{border-left:3px solid var(--b3)}
+
+.sc-head{
+  padding:14px 18px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;
+  transition:background .12s;
+}
+.sc-head:hover{background:var(--s3)}
+.sc-qn{
+  width:26px;height:26px;border-radius:7px;flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+}
+.sc-card.cor .sc-qn{background:var(--gs);color:var(--g)}
+.sc-card.wrg .sc-qn{background:var(--rs);color:var(--r)}
+.sc-card.skp .sc-qn{background:var(--s3);color:var(--t3)}
+.sc-qtxt{flex:1;font-size:15.5px;color:var(--t1);line-height:1.65}
+.sc-st{font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.sc-card.cor .sc-st{color:var(--g)}
+.sc-card.wrg .sc-st{color:var(--r)}
+.sc-card.skp .sc-st{color:var(--t3)}
+.chev{font-size:12px;color:var(--t3);transition:transform .2s;margin-top:3px;flex-shrink:0}
+.sc-card.open .chev{transform:rotate(180deg)}
+
+.sc-body{display:none;border-top:1px solid var(--b1);padding:14px 18px;flex-direction:column;gap:10px}
+.sc-card.open .sc-body{display:flex}
+
+.sc-opts{display:flex;flex-direction:column;gap:5px}
+.sc-opt{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:var(--r8);border:1.5px solid var(--b1);font-size:14.5px;color:var(--t2)}
+.sc-opt.is-c{border-color:var(--gb);background:var(--gs);color:var(--g)}
+.sc-opt.is-w{border-color:var(--rb);background:var(--rs);color:var(--r)}
+.sc-ol{font-weight:700;font-family:'JetBrains Mono',monospace;font-size:12px;flex-shrink:0}
+.sc-oi{margin-left:auto;font-size:13px}
+
+.sc-sol{
+  padding:12px 14px;background:var(--s3);border-radius:var(--r8);
+  border:1px solid var(--b1);font-size:14.5px;color:var(--t2);line-height:1.75;
+}
+.sc-sol-lbl{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--a2);margin-bottom:6px}
+
+/* Studio redesign */
+:root{
+  --bg:#eef3f5;
+  --s1:#fbfdfd;
+  --s2:#f2f6f7;
+  --s3:#e7edf0;
+  --s4:#dce4e8;
+  --b1:#dde5e8;
+  --b2:#c9d4d9;
+  --b3:#8fa0a8;
+  --t1:#172024;
+  --t2:#536168;
+  --t3:#7c8a91;
+  --a:#006d77;
+  --a2:#1e8993;
+  --a3:#cdecef;
+  --on-a:#ffffff;
+  --ag:rgba(0,109,119,.12);
+  --ah:rgba(0,109,119,.07);
+  --shadow:0 18px 38px rgba(28,44,52,.12);
+  --shadow-sm:0 8px 20px rgba(28,44,52,.08);
+}
+:root[data-scheme="dark"]{
+  --bg:#101719;
+  --s1:#182123;
+  --s2:#202b2e;
+  --s3:#293538;
+  --s4:#354346;
+  --b1:#2b383b;
+  --b2:#3b4a4e;
+  --b3:#68787d;
+  --t1:#ecf3f4;
+  --t2:#b7c5c9;
+  --t3:#87979c;
+  --shadow:0 18px 42px rgba(0,0,0,.32);
+  --shadow-sm:0 10px 22px rgba(0,0,0,.24);
+}
+:root[data-tone="sage"]{--a:#2f6f54;--a2:#4f8f71;--a3:#d7efe1;--ag:rgba(47,111,84,.12);--ah:rgba(47,111,84,.07)}
+:root[data-tone="rose"]{--a:#a23f5a;--a2:#c7647c;--a3:#f7d6df;--ag:rgba(162,63,90,.12);--ah:rgba(162,63,90,.07)}
+:root[data-tone="cyan"]{--a:#006d77;--a2:#1e8993;--a3:#cdecef;--ag:rgba(0,109,119,.12);--ah:rgba(0,109,119,.07)}
+:root[data-tone="sun"]{--a:#866300;--a2:#aa8420;--a3:#f4e3a6;--ag:rgba(134,99,0,.12);--ah:rgba(134,99,0,.07)}
+
+body::after{display:none}
+.app-layout{background:var(--bg)}
+#sidebar{
+  width:284px;background:var(--s1);border-right:1px solid var(--b1);
+  box-shadow:8px 0 30px rgba(28,44,52,.05);
+}
+.sb-top{padding:24px 20px 18px;background:var(--s1)}
+.sb-logo{margin-bottom:18px}
+.auth-mark,.sb-mark,.rtitle-mark{
+  border-radius:8px;background:var(--a);color:var(--on-a);box-shadow:none;
+}
+.auth-name,.sb-logotxt,.ld-title,.qtitle,.rhdr-title,.sgrade,.soln-hdr-t{letter-spacing:0}
+.sb-new,.sendbtn,.subm-btn,.navbtn.primary,.scheme-btn.on{
+  background:var(--a);border-color:var(--a);color:var(--on-a);box-shadow:none;
+}
+.sb-new:hover,.sendbtn:hover,.subm-btn:hover,.navbtn.primary:hover{background:var(--a2);box-shadow:none}
+.sb-mid{padding:16px}
+.sb-section,.theme-label{letter-spacing:.08em;color:var(--t3)}
+.dpp-item{padding:10px 11px;border-radius:8px}
+.dpp-item:hover{background:var(--s2)}
+.dpp-item.active{background:var(--ag);border-color:var(--a)}
+.sb-foot{padding:16px;border-top:1px solid var(--b1);background:var(--s1)}
+.theme-panel{background:var(--s2);border:1px solid var(--b1);box-shadow:none}
+.scheme-toggle{background:var(--s1)}
+.tone-dot{box-shadow:none}
+
+#main-area{background:var(--bg)}
+.view{background:var(--bg)}
+.chat-area{
+  max-width:900px;width:100%;margin:0 auto;padding:40px 32px 22px;
+  background:transparent;gap:16px;
+}
+.cmsg-av{box-shadow:none;border-radius:8px;color:var(--on-a)}
+.cmsg.user .cmsg-av{background:var(--s3);color:var(--t2)}
+.cbubble{font-size:15px;box-shadow:none}
+.cmsg.bot .cbubble{background:var(--s1);border:1px solid var(--b1)}
+.cmsg.user .cbubble{background:var(--a);color:var(--on-a)}
+.drop-wrap,.home-input{max-width:900px;width:100%;margin:0 auto;padding-left:32px;padding-right:32px}
+.dropzone,.input-box,.qcard,.opt,.shero,.sc-card,.auth-card{
+  background:var(--s1);border:1px solid var(--b1);box-shadow:var(--shadow-sm);border-radius:8px;
+}
+.dropzone{padding:18px 20px}
+.dz-ico,.af-icon,.qnum,.iico,.statbox,.ss{border-radius:8px;background:var(--s2);border-color:var(--b1)}
+.input-box{padding:12px 12px 12px 18px}
+#chatinput{font-size:15px}
+.chip{background:var(--s1);border-color:var(--b1);color:var(--t2);border-radius:8px;padding:7px 11px}
+.chip:hover{background:var(--ah);color:var(--a);border-color:var(--a)}
+
+.qhdr,.rhdr,.qnav{
+  height:60px;background:var(--s1);border-color:var(--b1);padding-left:26px;padding-right:26px;
+}
+.qmain{background:var(--bg);padding:32px;gap:20px}
+.qcard{padding:26px 28px}
+.qtxt{font-size:18px;line-height:1.85}
+.opts{gap:12px}
+.opt{background:var(--s1);border-color:var(--b1)}
+.opt:hover{background:var(--s2);border-color:var(--b2)}
+.opt.sel{background:var(--ag);border-color:var(--a);box-shadow:none}
+.on{background:var(--s2);border-color:var(--b1)}
+.ot{font-size:16.5px}
+.qside{width:280px;background:var(--s1);border-left:1px solid var(--b1);padding:20px 16px}
+.qgi{background:var(--s2);border-color:var(--b1);border-radius:8px}
+.qgi.cur{background:var(--a);border-color:var(--a);color:var(--on-a)}
+.qback,.timer,.qprog,.navbtn,.ndpp-btn,.sfbtn{border-radius:8px;background:var(--s2);border-color:var(--b1)}
+.subm-btn,.navbtn,.qback,.ndpp-btn,.sfbtn{box-shadow:none}
+
+.rbody{background:var(--bg);padding:32px}
+.rinner{max-width:920px}
+.shero{background:var(--s1);padding:30px 32px}
+.ss,.statbox{background:var(--s2)}
+.sc-card{background:var(--s1)}
+.sc-head:hover,.sc-sol,.sc-opt{background:var(--s2)}
+
+#screen-auth{background:var(--bg)}
+.auth-card{max-width:460px;background:var(--s1);padding:44px}
+.google-btn{background:var(--t1);color:var(--bg);box-shadow:none;border-radius:8px}
+.google-btn:hover{box-shadow:var(--shadow-sm)}
+
+.theme-panel{
+  margin-bottom:12px;padding:12px;border:1px solid var(--b1);border-radius:8px;
+  background:var(--s2);display:flex;flex-direction:column;gap:10px;
+}
+.theme-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);
+}
+.scheme-toggle{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;border:1.5px solid rgba(99,102,241,.15);
+  border-radius:var(--r12);background:rgba(99,102,241,.05);
+}
+.scheme-btn{
+  border:none;border-radius:var(--r12);background:transparent;color:var(--t2);font:600 13px 'DM Sans',sans-serif;
+  padding:10px 12px;cursor:pointer;transition:all .2s;
+}
+.scheme-btn.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;box-shadow:var(--shadow-sm),0 0 15px rgba(99,102,241,.2)}
+.tone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tone-dot{
+  height:36px;border-radius:var(--r12);border:2px solid transparent;cursor:pointer;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:all .2s;
+}
+.tone-dot:hover{transform:scale(1.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4), var(--shadow-sm)}
+.tone-dot.on{border-color:rgba(255,255,255,.5);box-shadow:0 0 0 3px var(--a), inset 0 0 0 1px rgba(255,255,255,.2), var(--shadow-sm);transform:scale(1.1)}
+.tone-sage{background:linear-gradient(135deg,#06b6d4,#22d3ee)}
+.tone-rose{background:linear-gradient(135deg,#ec4899,#f472b6)}
+.tone-cyan{background:linear-gradient(135deg,#06b6d4,#22d3ee)}
+.tone-sun{background:linear-gradient(135deg,#8d7120,#f7e8a8)}
+
+.sb-theme-btn{
+  width:100%;padding:8px;background:none;border:1px solid var(--b2);border-radius:var(--r8);
+  color:var(--t2);font:600 16px 'DM Sans',sans-serif;cursor:pointer;margin-bottom:8px;
+  transition:all .12s;display:flex;align-items:center;justify-content:center;
+}
+.sb-theme-btn:hover{border-color:var(--b3);color:var(--t1)}
+
+.theme-modal{
+  position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  background:rgba(12,18,20,.46);padding:24px;
+}
+.theme-modal.open{display:flex}
+.theme-card{
+  width:min(420px,100%);background:var(--s1);border:1px solid var(--b1);border-radius:8px;
+  box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:18px;
+}
+.theme-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.theme-title{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:var(--t1)}
+.theme-sub{font-size:13px;color:var(--t3);margin-top:2px}
+.theme-close{
+  width:34px;height:34px;border:1px solid var(--b1);border-radius:8px;background:var(--s2);
+  color:var(--t2);font:700 16px 'DM Sans',sans-serif;cursor:pointer;
+}
+.theme-section{display:flex;flex-direction:column;gap:10px}
+.theme-section-title{font-size:12px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.08em}
+.theme-modal .profile-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+
+.profile-modal{
+  position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:24px;
+}
+.profile-modal.open{display:flex}
+.profile-card{
+  width:min(480px,100%);background:var(--s1);border:1px solid rgba(99,102,241,.15);border-radius:var(--r20);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.1);padding:28px;display:flex;flex-direction:column;gap:20px;
+  max-height:90vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(99,102,241,.2) transparent;
+}
+.profile-card::-webkit-scrollbar{width:5px}
+.profile-card::-webkit-scrollbar-thumb{background:rgba(99,102,241,.2);border-radius:4px}
+.profile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.profile-title{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:var(--t1)}
+.profile-sub{font-size:14px;color:var(--t3);margin-top:4px}
+.profile-close{
+  width:36px;height:36px;border:1px solid rgba(99,102,241,.2);border-radius:var(--r12);background:rgba(99,102,241,.1);
+  color:var(--t2);font:700 18px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s;
+}
+.profile-close:hover{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3);color:var(--r)}
+.profile-photo-row{display:flex;align-items:center;gap:18px}
+.profile-preview{
+  width:88px;height:88px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(99,102,241,.1));
+  border:2px solid rgba(99,102,241,.2);flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.profile-photo-actions{display:flex;flex-wrap:wrap;gap:10px}
+.profile-btn,.profile-save{
+  border:1.5px solid rgba(99,102,241,.2);border-radius:var(--r12);background:rgba(99,102,241,.1);color:var(--t1);
+  padding:10px 14px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s;
+}
+.profile-save{background:linear-gradient(135deg,var(--a),var(--a2));border-color:var(--a);color:#fff;box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.2)}
+.profile-btn:hover{border-color:var(--a);background:var(--ag);color:var(--a)}
+.profile-save:hover{background:linear-gradient(135deg,var(--a2),var(--a));box-shadow:var(--shadow),0 0 30px rgba(99,102,241,.3);transform:translateY(-2px)}
+.profile-save:active{transform:translateY(0)}
+.profile-field{display:flex;flex-direction:column;gap:8px}
+.profile-field label{font-size:11.5px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.08em}
+.profile-field input{
+  width:100%;border:1.5px solid rgba(99,102,241,.2);border-radius:var(--r12);background:rgba(99,102,241,.08);color:var(--t1);
+  padding:12px 14px;font:500 14px 'DM Sans',sans-serif;outline:none;transition:all .2s;
+}
+.profile-field input:focus{border-color:var(--a);background:rgba(99,102,241,.12);box-shadow:0 0 0 3px var(--ag),inset 0 0 0 1px rgba(255,255,255,.05)}
+.profile-help{font-size:12px;color:var(--t3);line-height:1.6}
+.profile-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.profile-msg{display:none;padding:11px 13px;border-radius:var(--r12);font-size:13px;font-weight:600;background:rgba(239,68,68,.15);color:var(--r);border:1px solid rgba(239,68,68,.3)}
+.profile-msg.ok{background:rgba(16,185,129,.15);color:var(--g);border-color:rgba(16,185,129,.3)}
+
+/* Helpers */
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ═══ SPLASH SCREEN ═══ -->
+<div id="splash-screen">
+  <img src="icon.png" alt="DPP Logo" class="splash-logo">
+  <div class="splash-title">Daily Practice</div>
+  <div class="splash-subtitle">AI-Powered MCQ Practice</div>
+  <div class="splash-loader"></div>
+</div>
+
+<!-- ═══ AUTH SCREEN ═══ -->
+<div id="screen-auth">
+  <div class="auth-blobs"><div class="abl abl1"></div><div class="abl abl2"></div><div class="abl abl3"></div></div>
+  <div class="auth-card">
+    <div class="auth-logo-wrap">
+      <img src="icon.png" alt="DPP Logo" style="width:48px;height:48px;border-radius:8px;box-shadow:var(--shadow-sm)">
+      <div class="auth-name">Daily Practice</div>
+    </div>
+    <div class="auth-tagline">AI-powered MCQ practice for JEE, NEET and competitive exams. Drop a PDF or describe a topic and start a focused quiz.</div>
+    <div class="auth-feats">
+      <div class="af"><div class="af-icon">PDF</div><span>Upload PDFs or paste raw questions</span></div>
+      <div class="af"><div class="af-icon">AI</div><span>AI-powered question extraction</span></div>
+      <div class="af"><div class="af-icon">SOL</div><span>DPPs saved to your account with solutions</span></div>
+    </div>
+    <button class="google-btn" onclick="signInGoogle()">
+      <svg class="goog-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <div id="auth-err" class="auth-err"></div>
+  </div>
+</div>
+
+<!-- ═══ APP SHELL ═══ -->
+<div id="app-shell">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sb-top">
+        <div class="sb-logo">
+          <img src="icon.png" alt="DPP Logo" style="width:40px;height:40px;border-radius:8px;box-shadow:var(--shadow-sm),0 0 20px rgba(99,102,241,.3)">
+          <span class="sb-logotxt">Daily Practice</span>
+        </div>
+        <button class="sb-new" onclick="goHome()">
+          <span class="sb-new-ico">+</span> New DPP
+        </button>
+      </div>
+
+      <div class="sb-mid">
+        <div class="sb-section">My DPPs</div>
+        <div id="sb-list">
+          <div class="sb-empty"><div class="sb-empty-ico">DPP</div>No DPPs yet.<br>Create your first one above.</div>
+        </div>
+      </div>
+
+      <div class="sb-foot">
+        <button class="sb-theme-btn" onclick="openThemePopup()" title="Theme & Colors" aria-label="Open theme settings">🎨</button>
+        <div class="sb-user" onclick="openProfilePopup()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfilePopup()}">
+          <img id="sb-av" class="sb-av" src="" alt="">
+          <div>
+            <div class="sb-uname" id="sb-uname">-</div>
+            <div class="sb-uemail" id="sb-uemail">-</div>
+          </div>
+        </div>
+        <button class="sb-so" onclick="doSignOut()">Sign out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="main-area">
+
+      <!-- HOME -->
+      <div class="view" id="view-home">
+        <div class="home-glow"></div>
+        <div class="chat-area" id="chat-area"></div>
+        <div class="drop-wrap">
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('pdf-inp').click()">
+            <div class="dz-ico">PDF</div>
+            <div class="dz-txt"><strong>Drop a PDF here</strong><span>Digital & scanned PDFs with MCQ questions</span></div>
+            <button class="dz-btn" onclick="event.stopPropagation();document.getElementById('pdf-inp').click()">Browse PDF</button>
+          </div>
+          <input type="file" id="pdf-inp" accept=".pdf" style="display:none" onchange="handlePDF(this.files[0])">
+        </div>
+        <div class="home-input">
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div id="home-err" style="display:none;margin-bottom:8px;padding:9px 14px;background:var(--rs);border:1px solid var(--rb);border-radius:var(--r8);font-size:13px;color:var(--r)"></div>
+            <div class="input-box">
+              <textarea id="chatinput" placeholder="Paste MCQ questions here, or describe a topic for AI to generate a DPP…" rows="1"
+                onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
+                oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,130)+'px'"></textarea>
+              <button class="sendbtn" id="sendbtn" onclick="sendMsg()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <div class="chips">
+              <div class="chip" onclick="useChip(this)">JEE Chem - Mole Concept</div>
+              <div class="chip" onclick="useChip(this)">JEE Physics - Kinematics</div>
+              <div class="chip" onclick="useChip(this)">JEE Math - Integration</div>
+              <div class="chip" onclick="useChip(this)">NEET - Cell Division</div>
+              <div class="chip" onclick="useChip(this)">JEE Chem - p-Block Elements</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div class="view" id="view-loading" style="align-items:center;justify-content:center;gap:24px">
+        <div class="ld-orb"></div>
+        <div class="ld-title">Crafting your DPP</div>
+        <div class="ld-step" id="ld-step">Initializing…</div>
+        <div class="ld-track"><div class="ld-fill" id="ld-fill"></div></div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="view" id="view-quiz">
+        <div class="qhdr">
+          <button class="qback" onclick="backFromQuiz()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <div class="qtitle" id="qtitle">DPP</div>
+          <div class="qprog" id="qprog">1 / 10</div>
+          <div class="timer"><span class="timer-ico">Time</span><span id="timerdisp">00:00:00</span></div>
+          <button class="subm-btn" onclick="submitQuiz()">Submit DPP</button>
+        </div>
+        <div class="qbody">
+          <div class="qmain">
+            <div class="qcard" id="qcard"></div>
+            <div class="opts" id="opts"></div>
+          </div>
+          <div class="qside">
+            <div class="stat2">
+              <div class="statbox cor"><div class="stn" id="s-cor">-</div><div class="stl">Correct</div></div>
+              <div class="statbox wrg"><div class="stn" id="s-wrg">-</div><div class="stl">Incorrect</div></div>
+              <div class="statbox skp">
+                <div><div class="stn" id="s-skp">0</div><div class="stl">Not Answered</div></div>
+                <div style="font-size:24px;opacity:.2">○</div>
+              </div>
+            </div>
+            <div class="qdiv"></div>
+            <div class="qgrid" id="qgrid"></div>
+            <div class="qdiv"></div>
+            <div class="qlgd">
+              <div class="lgi"><div class="lgd lgd-cur"></div>Current</div>
+              <div class="lgi"><div class="lgd lgd-ans"></div>Answered</div>
+              <div class="lgi"><div class="lgd lgd-una"></div>Unanswered</div>
+            </div>
+          </div>
+        </div>
+        <div class="qnav">
+          <button class="navbtn" id="prevbtn" onclick="prevQ()" disabled>Previous</button>
+          <button class="navbtn primary" id="nextbtn" onclick="nextQ()">Next</button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="view" id="view-results">
+        <div class="rhdr">
+          <div class="rtitle-mark"><img src="icon.png" style="width:20px;height:20px;border-radius:4px"></div>
+          <div class="rhdr-title">Results & Solutions</div>
+          <button class="ndpp-btn" onclick="goHome()">New DPP</button>
+        </div>
+        <div class="rbody">
+          <div class="rinner">
+            <div class="shero" id="shero"></div>
+            <div class="soln-hdr">
+              <div class="soln-hdr-t">Question Analysis</div>
+              <div class="sfilt">
+                <button class="sfbtn on" onclick="filterSoln('all',this)">All</button>
+                <button class="sfbtn" onclick="filterSoln('cor',this)">Correct</button>
+                <button class="sfbtn" onclick="filterSoln('wrg',this)">Wrong</button>
+                <button class="sfbtn" onclick="filterSoln('skp',this)">Skipped</button>
+              </div>
+            </div>
+            <div id="soln-list"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="profile-modal" id="profile-modal" onclick="if(event.target===this)closeProfilePopup()">
+  <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <div class="profile-head">
+      <div>
+        <div class="profile-title" id="profile-title">Profile</div>
+        <div class="profile-sub">Update how your account appears in Daily Practice.</div>
+      </div>
+      <button class="profile-close" type="button" onclick="closeProfilePopup()" aria-label="Close profile dialog">x</button>
+    </div>
+
+    <div class="profile-photo-row">
+      <img id="profile-preview" class="profile-preview" src="" alt="">
+      <div>
+        <div class="profile-photo-actions">
+          <button class="profile-btn" type="button" onclick="document.getElementById('profile-file').click()">Upload photo</button>
+          <button class="profile-btn" type="button" onclick="clearProfilePhoto()">Remove</button>
+        </div>
+        <div class="profile-help">Square images work best. Uploaded photos are compressed before saving.</div>
+        <input id="profile-file" type="file" accept="image/*" style="display:none" onchange="handleProfileFile(this.files[0])">
+      </div>
+    </div>
+
+    <div class="profile-field">
+      <label for="profile-name">Display name</label>
+      <input id="profile-name" type="text" maxlength="60" placeholder="Your name">
+    </div>
+
+    <div class="profile-field">
+      <label for="profile-photo-url">Photo URL</label>
+      <input id="profile-photo-url" type="url" placeholder="https://example.com/photo.jpg" oninput="handleProfileUrlInput()">
+      <div class="profile-help">Use a URL, or upload an image above.</div>
+    </div>
+
+
+
+    <div class="profile-msg" id="profile-msg"></div>
+
+    <div class="profile-actions">
+      <button class="profile-btn" type="button" onclick="closeProfilePopup()">Cancel</button>
+      <button class="profile-save" type="button" id="profile-save" onclick="saveProfile()">Save profile</button>
+    </div>
+  </div>
+</div>
+
+<div class="theme-modal" id="theme-modal" onclick="if(event.target===this)closeThemePopup()">
+  <div class="theme-card" role="dialog" aria-modal="true" aria-labelledby="theme-title">
+    <div class="theme-head">
+      <div>
+        <div class="theme-title" id="theme-title">Theme & Colors</div>
+        <div class="theme-sub">Customize the appearance of Daily Practice.</div>
+      </div>
+      <button class="theme-close" type="button" onclick="closeThemePopup()" aria-label="Close theme dialog">x</button>
+    </div>
+
+    <div class="theme-section">
+      <div class="theme-section-title">Appearance</div>
+      <div class="scheme-toggle" aria-label="Theme mode">
+        <button class="scheme-btn" data-scheme-btn="light" onclick="setScheme('light')">☀️ Light</button>
+        <button class="scheme-btn" data-scheme-btn="dark" onclick="setScheme('dark')">🌙 Dark</button>
+      </div>
+    </div>
+
+    <div class="theme-section">
+      <div class="theme-section-title">Color Palette</div>
+      <div class="tone-row" aria-label="Color palette">
+        <button class="tone-dot tone-sage" data-tone-btn="sage" onclick="setTone('sage')" title="Sage Green"></button>
+        <button class="tone-dot tone-rose" data-tone-btn="rose" onclick="setTone('rose')" title="Rose Pink"></button>
+        <button class="tone-dot tone-cyan" data-tone-btn="cyan" onclick="setTone('cyan')" title="Cyan Blue"></button>
+        <button class="tone-dot tone-sun" data-tone-btn="sun" onclick="setTone('sun')" title="Sun Gold"></button>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <button class="profile-btn" type="button" onclick="closeThemePopup()">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ PDF.JS ══ */
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+/* ══ FIREBASE ══ */
+const firebaseConfig={
+  apiKey:"AIzaSyCYY2GQqS0tCXb7Oxw8AWXhpexq9e8VRUs",
+  authDomain:"aspirehub-32863.firebaseapp.com",
+  projectId:"aspirehub-32863",
+  storageBucket:"aspirehub-32863.appspot.com",
+  messagingSenderId:"686810111182",
+  appId:"1:686810111182:web:4290b4b1b6e64934ec449f"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+let unsubDPPs=null;
+
+/* ══ STATE ══ */
+let st={
+  user:null,
+  questions:[],
+  answers:{},
+  bookmarks:new Set(),
+  currentQ:0,
+  timer:0,
+  timerInt:null,
+  submitted:false,
+  dppTitle:'DPP',
+  currentDPPId:null,
+  activeDPPItemEl:null,
+  profile:{}
+};
+
+const THEME_KEY='dpp.theme.v3';
+const PROFILE_KEY_PREFIX='dpp.profile.';
+let profileDraftPhoto='';
+
+function getTheme(){
+  try{
+    return JSON.parse(localStorage.getItem(THEME_KEY))||{};
+  }catch(e){return {};}
+}
+function applyTheme(next={}){
+  const saved=getTheme();
+  const theme={
+    scheme:next.scheme||saved.scheme||'light',
+    tone:next.tone||saved.tone||'cyan'
+  };
+  document.documentElement.dataset.scheme=theme.scheme;
+  document.documentElement.dataset.tone=theme.tone;
+  try{localStorage.setItem(THEME_KEY,JSON.stringify(theme));}catch(e){}
+  document.querySelectorAll('[data-scheme-btn]').forEach(btn=>{
+    btn.classList.toggle('on',btn.dataset.schemeBtn===theme.scheme);
+  });
+  document.querySelectorAll('[data-tone-btn]').forEach(btn=>{
+    btn.classList.toggle('on',btn.dataset.toneBtn===theme.tone);
+  });
+  if(st.user)applyUserProfile({});
+}
+function setScheme(scheme){applyTheme({scheme});}
+function setTone(tone){applyTheme({tone});}
+applyTheme();
+
+function profileKey(){
+  return PROFILE_KEY_PREFIX+(st.user?.uid||'guest');
+}
+
+function avatarFor(name){
+  const initial=(name||'U').trim().charAt(0).toUpperCase()||'U';
+  const bg=getComputedStyle(document.documentElement).getPropertyValue('--a').trim()||'#006d77';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="${bg}"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#fff">${initial}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+function getLocalProfile(){
+  try{return JSON.parse(localStorage.getItem(profileKey()))||{};}
+  catch(e){return {};}
+}
+
+function saveLocalProfile(profile){
+  try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(e){}
+}
+
+function currentProfile(){
+  const hasName=Object.prototype.hasOwnProperty.call(st.profile||{},'displayName');
+  const hasPhotoURL=Object.prototype.hasOwnProperty.call(st.profile||{},'photoURL');
+  const hasPhotoData=Object.prototype.hasOwnProperty.call(st.profile||{},'photoData');
+  return {
+    displayName:(hasName?st.profile.displayName:st.user?.displayName)||'User',
+    email:st.user?.email||'',
+    photoURL:hasPhotoURL?st.profile.photoURL:(st.user?.photoURL||''),
+    photoData:hasPhotoData?st.profile.photoData:''
+  };
+}
+
+function applyUserProfile(profile={}){
+  st.profile={...st.profile,...profile};
+  const p=currentProfile();
+  const photo=p.photoData||p.photoURL||avatarFor(p.displayName);
+  document.getElementById('sb-av').src=photo;
+  document.getElementById('sb-uname').textContent=p.displayName;
+  document.getElementById('sb-uemail').textContent=p.email;
+}
+
+async function loadUserProfile(){
+  if(!st.user)return;
+  let profile=getLocalProfile();
+  try{
+    const doc=await db.collection('users').doc(st.user.uid).get();
+    if(doc.exists&&doc.data()?.profile)profile={...profile,...doc.data().profile};
+  }catch(e){
+    console.warn('Profile load failed:',e);
+  }
+  applyUserProfile(profile);
+}
+
+function setProfileMsg(msg,type='error'){
+  const el=document.getElementById('profile-msg');
+  el.textContent=msg;
+  el.classList.toggle('ok',type==='ok');
+  el.style.display=msg?'block':'none';
+}
+
+function fillProfileForm(){
+  const p=currentProfile();
+  profileDraftPhoto=p.photoData||'';
+  document.getElementById('profile-name').value=p.displayName;
+  document.getElementById('profile-photo-url').value=p.photoData?'':p.photoURL;
+  document.getElementById('profile-preview').src=p.photoData||p.photoURL||avatarFor(p.displayName);
+  document.getElementById('profile-file').value='';
+  setProfileMsg('');
+}
+
+function openProfilePopup(){
+  if(!st.user)return;
+  fillProfileForm();
+  document.getElementById('profile-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('profile-name').focus(),30);
+}
+
+function closeProfilePopup(){
+  document.getElementById('profile-modal').classList.remove('open');
+}
+
+function openThemePopup(){
+  document.getElementById('theme-modal').classList.add('open');
+}
+
+function closeThemePopup(){
+  document.getElementById('theme-modal').classList.remove('open');
+}
+
+function handleProfileUrlInput(){
+  const url=document.getElementById('profile-photo-url').value.trim();
+  if(url){
+    profileDraftPhoto='';
+    document.getElementById('profile-preview').src=url;
+  }else{
+    document.getElementById('profile-preview').src=avatarFor(document.getElementById('profile-name').value);
+  }
+}
+
+function clearProfilePhoto(){
+  profileDraftPhoto='';
+  document.getElementById('profile-file').value='';
+  document.getElementById('profile-photo-url').value='';
+  document.getElementById('profile-preview').src=avatarFor(document.getElementById('profile-name').value);
+}
+
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Could not read this image.'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('Could not load this image.'));
+      img.onload=()=>{
+        const size=256;
+        const canvas=document.createElement('canvas');
+        canvas.width=size;canvas.height=size;
+        const ctx=canvas.getContext('2d');
+        const scale=Math.max(size/img.width,size/img.height);
+        const w=img.width*scale,h=img.height*scale;
+        ctx.fillStyle='#fff';
+        ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+        resolve(canvas.toDataURL('image/jpeg',.82));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleProfileFile(file){
+  if(!file)return;
+  if(!file.type.startsWith('image/')){
+    setProfileMsg('Choose an image file.');
+    return;
+  }
+  try{
+    profileDraftPhoto=await compressImage(file);
+    document.getElementById('profile-photo-url').value='';
+    document.getElementById('profile-preview').src=profileDraftPhoto;
+    setProfileMsg('');
+  }catch(e){
+    setProfileMsg(e.message);
+  }
+}
+
+async function saveProfile(){
+  if(!st.user)return;
+  const btn=document.getElementById('profile-save');
+  const displayName=document.getElementById('profile-name').value.trim()||'User';
+  const photoURL=document.getElementById('profile-photo-url').value.trim();
+  if(photoURL&&!/^https?:\/\//i.test(photoURL)){
+    setProfileMsg('Photo URL must start with http:// or https://');
+    return;
+  }
+  const profile={displayName,photoURL,photoData:profileDraftPhoto};
+  btn.disabled=true;
+  btn.textContent='Saving...';
+  setProfileMsg('');
+  try{
+    if(st.user.updateProfile){
+      await st.user.updateProfile({displayName,photoURL:photoURL||null});
+    }
+  }catch(e){
+    console.warn('Auth profile update failed:',e);
+  }
+  try{
+    await db.collection('users').doc(st.user.uid).set({
+      profile,
+      profileUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true});
+  }catch(e){
+    console.warn('Firestore profile save failed:',e);
+    setProfileMsg('Saved on this device. Firestore profile save was blocked.', 'ok');
+  }
+  saveLocalProfile(profile);
+  applyUserProfile(profile);
+  btn.disabled=false;
+  btn.textContent='Save profile';
+  if(document.getElementById('profile-msg').style.display!=='block')setProfileMsg('Profile saved.', 'ok');
+  setTimeout(closeProfilePopup,650);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('profile-modal')?.classList.contains('open')){
+      closeProfilePopup();
+    }else if(document.getElementById('theme-modal')?.classList.contains('open')){
+      closeThemePopup();
+    }
+  }
+});
+
+/* ══ AUTH ══ */
+auth.onAuthStateChanged(user=>{
+  setTimeout(()=>{
+    document.getElementById('splash-screen').classList.add('hidden');
+  },2000);
+  
+  if(user){
+    st.user=user;
+    document.getElementById('screen-auth').style.display='none';
+    document.getElementById('app-shell').style.display='block';
+    document.getElementById('app-shell').style.height='100vh';
+    st.profile={};
+    applyUserProfile({});
+    loadUserProfile();
+    subscribeDPPs();
+    initHome();
+  } else {
+    st.user=null;
+    st.profile={};
+    document.getElementById('screen-auth').style.display='flex';
+    document.getElementById('app-shell').style.display='none';
+    if(unsubDPPs){unsubDPPs();unsubDPPs=null;}
+  }
+});
+
+async function signInGoogle(){
+  const btn=document.querySelector('.google-btn');
+  btn.textContent='Signing in…';btn.disabled=true;
+  try{
+    const p=new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(p);
+  }catch(e){
+    showAuthErr(e.message);
+    btn.innerHTML='<svg class="goog-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Continue with Google';
+    btn.disabled=false;
+  }
+}
+function showAuthErr(msg){const el=document.getElementById('auth-err');el.textContent=msg;el.style.display='block';}
+function doSignOut(){if(confirm('Sign out?'))auth.signOut();}
+
+/* ══ FIRESTORE ══ */
+function subscribeDPPs(){
+  if(!st.user)return;
+  const ref=db.collection('users').doc(st.user.uid).collection('dpps').orderBy('createdAt','desc');
+  unsubDPPs=ref.onSnapshot(snap=>{
+    const list=document.getElementById('sb-list');
+    if(snap.empty){
+      list.innerHTML='<div class="sb-empty"><div class="sb-empty-ico">DPP</div>No DPPs yet.<br>Create your first one above.</div>';
+      return;
+    }
+    list.innerHTML='';
+    snap.forEach(doc=>{
+      const d=doc.data();
+      const el=document.createElement('div');
+      el.className='dpp-item';
+      el.dataset.id=doc.id;
+      if(st.currentDPPId===doc.id)el.classList.add('active');
+      const color=subjectColor(d.subject||'');
+      const ago=timeAgo(d.createdAt?.toDate?.());
+      el.innerHTML=`
+        <div class="dpp-dot" style="background:${color}"></div>
+        <div class="dpp-info">
+          <div class="dpp-name" title="${esc(d.name)}">${esc(d.name)}</div>
+          <div class="dpp-meta"><span>${d.questionCount||0} Q</span><span>·</span><span>${ago}</span></div>
+        </div>
+        <button class="dpp-del" title="Delete" onclick="event.stopPropagation();deleteDPP('${doc.id}')">✕</button>
+      `;
+      el.addEventListener('click',()=>loadDPP(doc.id,d));
+      list.appendChild(el);
+    });
+  },err=>console.error(err));
+}
+
+async function saveDPP(name,subject,questions,title){
+  if(!st.user)return null;
+  try{
+    const ref=await db.collection('users').doc(st.user.uid).collection('dpps').add({
+      name,subject,title,
+      questions:JSON.parse(JSON.stringify(questions)),
+      questionCount:questions.length,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    return ref.id;
+  }catch(e){console.error('Save DPP failed:',e);return null;}
+}
+
+async function deleteDPP(id){
+  if(!confirm('Delete this DPP?'))return;
+  try{
+    await db.collection('users').doc(st.user.uid).collection('dpps').doc(id).delete();
+    if(st.currentDPPId===id){st.currentDPPId=null;goHome();}
+  }catch(e){alert('Delete failed: '+e.message);}
+}
+
+function loadDPP(id,data){
+  st.questions=data.questions||[];
+  st.dppTitle=data.name||data.title||'DPP';
+  st.answers={};
+  st.bookmarks=new Set();
+  st.currentQ=0;
+  st.submitted=false;
+  st.currentDPPId=id;
+  document.querySelectorAll('.dpp-item').forEach(el=>{
+    el.classList.toggle('active',el.dataset.id===id);
+  });
+  startQuiz();
+}
+
+/* ══ SUBJECT COLORS ══ */
+function subjectColor(s){
+  const m={Physics:'#f5a834',Chemistry:'#38b6ff',Mathematics:'#6e56f8',Math:'#6e56f8',Biology:'#1bc88a'};
+  for(const k in m)if(s.toLowerCase().includes(k.toLowerCase()))return m[k];
+  return '#7a78a8';
+}
+
+/* ══ TIME AGO ══ */
+function timeAgo(d){
+  if(!d)return 'just now';
+  const s=Math.floor((Date.now()-d.getTime())/1000);
+  if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';
+}
+
+/* ══ HOME / CHAT ══ */
+function initHome(){
+  const area=document.getElementById('chat-area');
+  if(area.children.length>0)return;
+  setTimeout(()=>{
+    addBot(`Hey ${st.user?.displayName?.split(' ')[0]||''}! I'm <strong>DPP</strong>, your AI practice partner.<br><br>
+<strong>What can I do?</strong><br>
+<strong>Paste MCQ questions</strong> directly below<br>
+<strong>Drop or browse a PDF</strong> with questions<br>
+<strong>Describe a topic</strong> and I'll generate a DPP<br><br>
+Your DPPs are saved automatically. What are we practicing today?`);
+  },350);
+}
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+}
+
+function goHome(){
+  clearInterval(st.timerInt);
+  showView('home');
+  document.getElementById('sendbtn').disabled=false;
+  document.querySelectorAll('.dpp-item').forEach(el=>el.classList.remove('active'));
+  st.currentDPPId=null;
+}
+
+function addBot(html,typing=false){
+  const area=document.getElementById('chat-area');
+  if(typing){
+    const ex=document.getElementById('typing-msg');if(ex)ex.remove();
+    const d=document.createElement('div');
+    d.className='cmsg bot';d.id='typing-msg';
+    d.innerHTML=`<div class="cmsg-av"><img src="icon.png" style="width:24px;height:24px;border-radius:4px"></div><div class="cbubble"><div class="typing"><i></i><i></i><i></i></div></div>`;
+    area.appendChild(d);area.scrollTop=9999;return;
+  }
+  const ex=document.getElementById('typing-msg');if(ex)ex.remove();
+  const d=document.createElement('div');d.className='cmsg bot';
+  d.innerHTML=`<div class="cmsg-av"><img src="icon.png" style="width:24px;height:24px;border-radius:4px"></div><div class="cbubble">${html}</div>`;
+  area.appendChild(d);area.scrollTop=9999;
+  renderMath(d);
+}
+function addUser(txt){
+  const area=document.getElementById('chat-area');
+  const d=document.createElement('div');d.className='cmsg user';
+  d.innerHTML=`<div class="cbubble">${esc(txt)}</div><div class="cmsg-av" style="background:var(--s3);border:1px solid var(--b2)">You</div>`;
+  area.appendChild(d);area.scrollTop=9999;
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ══ MATH CONVERSION ══ */
+function convertMathToLatex(text){
+  if(text==null)return '';
+  let result=esc(text).replace(/\r\n?/g,'\n');
+  const math=[];
+  const hold=s=>{
+    const id=math.length;
+    math.push(s);
+    return `@@MATH${id}@@`;
+  };
+  const restore=s=>s.replace(/@@MATH(\d+)@@/g,(_,i)=>math[Number(i)]||'');
+  const unbox=s=>s?.startsWith('\\(')||s?.startsWith('\\[')?s.slice(2,-2):s;
+  const greek=s=>String(s)
+    .replace(/\balpha\b/gi,'\\alpha').replace(/\bbeta\b/gi,'\\beta')
+    .replace(/\bgamma\b/gi,'\\gamma').replace(/\bdelta\b/gi,'\\delta')
+    .replace(/\btheta\b/gi,'\\theta').replace(/\blambda\b/gi,'\\lambda')
+    .replace(/\bpi\b/gi,'\\pi').replace(/\bsigma\b/gi,'\\sigma')
+    .replace(/\bomega\b/gi,'\\omega')
+    .replace(/α/g,'\\alpha').replace(/β/g,'\\beta').replace(/γ/g,'\\gamma')
+    .replace(/δ/g,'\\delta').replace(/θ/g,'\\theta').replace(/π/g,'\\pi');
+
+  result=result.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g,hold);
+
+  result=result.replace(/\\(sin|cos|tan|cot|sec|csc|log|ln)\s*@@MATH(\d+)@@/g,
+    (_,fn,i)=>hold(`\\(\\${fn} ${unbox(math[Number(i)])}\\)`));
+  result=result.replace(/\b(sin|cos|tan|cot|sec|csc|log|ln)\(([^)]+)\)/gi,
+    (_,fn,arg)=>hold(`\\(\\${fn.toLowerCase()}(${greek(arg)})\\)`));
+  result=result.replace(/\\(sin|cos|tan|cot|sec|csc|log|ln)\s+((?:\\[a-zA-Z]+)|[a-zA-Z0-9]+)/g,
+    (_,fn,arg)=>hold(`\\(\\${fn} ${greek(arg)}\\)`));
+  result=result.replace(/\b(sin|cos|tan|cot|sec|csc|log|ln)\s+(alpha|beta|gamma|delta|theta|lambda|pi|sigma|omega|[a-z])\b/gi,
+    (_,fn,arg)=>hold(`\\(\\${fn.toLowerCase()} ${greek(arg)}\\)`));
+  result=result.replace(/sqrt\(([^)]+)\)/gi,(_,inner)=>hold(`\\(\\sqrt{${greek(inner)}}\\)`));
+  result=result.replace(/√\s*([a-zA-Z0-9]+)/g,(_,inner)=>hold(`\\(\\sqrt{${inner}}\\)`));
+  result=result.replace(/([a-zA-Z0-9])\^(-?\d+|\{[^}]+\})/g,(_,base,exp)=>hold(`\\(${base}^{${exp.replace(/[{}]/g,'')}}\\)`));
+  result=result.replace(/\b(alpha|beta|gamma|delta|theta|lambda|pi|sigma|omega)\b/gi,(_,name)=>hold(`\\(\\${name.toLowerCase()}\\)`));
+
+  return restore(result).replace(/\n/g,'<br>');
+}
+
+function renderMath(element,attempt=0){
+  if(!element)return;
+  if(window.MathJax&&MathJax.typesetPromise){
+    if(MathJax.typesetClear)MathJax.typesetClear([element]);
+    MathJax.typesetPromise([element]).catch(err=>console.warn('MathJax error:',err));
+  }else if(attempt<20){
+    setTimeout(()=>renderMath(element,attempt+1),120);
+  }
+}
+
+function useChip(el){document.getElementById('chatinput').value=el.textContent.trim().replace(/^[^\s]+\s/,'');document.getElementById('chatinput').focus();}
+
+async function sendMsg(){
+  const ta=document.getElementById('chatinput');
+  const txt=ta.value.trim();if(!txt)return;
+  ta.value='';ta.style.height='auto';
+  addUser(txt);
+  document.getElementById('sendbtn').disabled=true;
+  addBot('',true);
+  try{await processInput(txt,'text');}
+  catch(e){
+    const ex=document.getElementById('typing-msg');if(ex)ex.remove();
+    addBot(`Error: ${e.message}`);
+    document.getElementById('sendbtn').disabled=false;
+  }
+}
+
+/* Drop zone */
+const dz=document.getElementById('dropzone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{
+  e.preventDefault();dz.classList.remove('over');
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type==='application/pdf')handlePDF(f);
+  else addBot('Please drop a valid PDF file.');
+});
+
+async function handlePDF(file){
+  if(!file)return;
+  addUser(`PDF: ${file.name}`);
+  addBot('',true);
+  try{
+    const txt=await extractPDF(file);
+    console.debug('PDF extracted text:',{file:file.name,chars:txt.length,preview:txt.slice(0,500)});
+    if(!txt||txt.trim().length<30)throw new Error('Could not extract text from this PDF. Try a digital (text-based) PDF.');
+    await processInput(txt,'pdf',file.name);
+  }catch(e){
+    const ex=document.getElementById('typing-msg');if(ex)ex.remove();
+    addBot(`Error: ${e.message}`);
+  }
+}
+
+/* ══ PDF EXTRACT ══ */
+async function extractPDF(file){
+  const ab=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:ab}).promise;
+  let txt='';
+  for(let i=1;i<=Math.min(pdf.numPages,35);i++){
+    const page=await pdf.getPage(i);
+    const c=await page.getTextContent();
+    txt+=c.items.map(it=>it.str).join(' ')+'\n\n';
+  }
+  return txt;
+}
+
+/* ══ AI PROCESSING ══ */
+async function aiTextFrom(response,seen=new WeakSet()){
+  if(response==null)return '';
+  if(typeof response==='string')return response;
+  if(typeof response==='number'||typeof response==='boolean')return String(response);
+  if(Array.isArray(response)){
+    const parts=await Promise.all(response.map(v=>aiTextFrom(v,seen)));
+    return parts.filter(Boolean).join('');
+  }
+  if(typeof response==='object'){
+    if(seen.has(response))return '';
+    seen.add(response);
+  }
+  if(typeof response.text==='function'){
+    try{return String(await response.text());}catch(e){}
+  }
+  const direct=[
+    response.text,
+    response.content,
+    response.output_text,
+    response.value,
+    response.data,
+    response.response,
+    response.result,
+    response.message?.content,
+    response.message?.text,
+    response.message,
+    response.choices?.[0]?.message?.content,
+    response.choices?.[0]?.text,
+    response.candidates?.[0]?.content?.parts,
+    response.error?.message,
+    response.error
+  ];
+  for(const v of direct){
+    const txt=await aiTextFrom(v,seen);
+    if(txt)return txt;
+  }
+  return '';
+}
+
+function extractJsonObject(raw){
+  raw=String(raw||'').trim();
+  raw=raw.replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();
+  const start=raw.indexOf('{');
+  const end=raw.lastIndexOf('}');
+  if(start<0||end<=start)return null;
+  return raw.slice(start,end+1);
+}
+
+function parseDPP(raw){
+  const json=extractJsonObject(raw);
+  if(!json)return null;
+  try{return JSON.parse(json);}
+  catch(e){
+    console.warn('Could not parse AI JSON:',e,raw);
+    return null;
+  }
+}
+
+async function askAI(prompt){
+  let response;
+  try{
+    response=await puter.ai.chat(prompt,{model:'google/gemini-2.5-pro'});
+  }catch(e){
+    console.error('Puter AI request failed:',e);
+    throw new Error('AI connection failed. Refresh and try again. If it repeats, allow js.puter.com and api.puter.com in your browser/ad blocker.');
+  }
+  const raw=(await aiTextFrom(response)).trim();
+  console.debug('AI raw response:',raw||response);
+  if(!raw)throw new Error('AI returned an empty response. Refresh and try again. If it repeats, Puter may be blocked by the browser/ad blocker.');
+  if(/websocket|socket|network|failed|unauthorized|forbidden/i.test(raw)&&!extractJsonObject(raw)){
+    throw new Error(raw.slice(0,220));
+  }
+  return raw;
+}
+
+const PROMPT=`You are a DPP (Daily Practice Problem) question extractor for JEE/NEET/competitive exam prep.
+Given content below, extract ALL MCQ questions. Generate 10 questions if no questions exist in the input (use the topic mentioned).
+
+IMPORTANT - MATHEMATICAL FORMATTING:
+- ALL mathematical expressions MUST be in LaTeX format
+- Use \\( ... \\) for inline math (e.g., \\( x^2 \\), \\( \\frac{a}{b} \\))
+- Use \\[ ... \\] for display math (long equations only)
+- Powers: \\( x^2 \\), Fractions: \\( \\frac{a}{b} \\), Roots: \\( \\sqrt{x} \\)
+- Trig: \\( \\sin x \\), \\( \\cos x \\), Logs: \\( \\log x \\), \\( \\ln x \\)
+- Greek: \\( \\alpha \\), \\( \\beta \\), \\( \\theta \\), \\( \\pi \\)
+- Units inside LaTeX: \\( 10 \\, m/s \\)
+- Chemical formulas stay normal: H2O, NaCl (no LaTeX)
+- Reconstruct broken PDF math into complete LaTeX expressions. Example: "x cos beta + y sin beta" becomes "\\(x \\cos \\beta + y \\sin \\beta\\)".
+- Keep options A, B, C, and D as separate option values. Do not leave option labels or option text inside the question.
+
+Return ONLY a single valid JSON object, no markdown, no backticks, no explanation:
+{
+  "name": "Concise DPP name (e.g. Chemistry - Mole Concept DPP #1)",
+  "title": "Same as name",
+  "subject": "Physics|Chemistry|Mathematics|Biology|Other",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Full question text with LaTeX math",
+      "difficulty": "EASY|MEDIUM|HARD",
+      "subject": "Physics|Chemistry|Mathematics|Biology|Other",
+      "options": {"A":"...","B":"...","C":"...","D":"..."},
+      "correct": "A|B|C|D",
+      "solution": "Detailed step-by-step explanation with LaTeX math"
+    }
+  ]
+}`;
+
+async function processInput(content,type,fname=''){
+  setLoad('Sending to AI service…',15);
+  showView('loading');
+  try{
+    const prompt=`${PROMPT}\n\n--- CONTENT ---\n${content.slice(0,14000)}`;
+    let raw=await askAI(prompt);
+    setLoad('Parsing questions…',70);
+
+    let data=parseDPP(raw);
+    if(!data){
+      setLoad('Repairing AI response...',78);
+      raw=await askAI(`${PROMPT}
+
+The previous AI response was not valid JSON. Convert it into the exact JSON schema above.
+Return only one valid JSON object.
+
+--- PREVIOUS RESPONSE ---
+${raw.slice(0,12000)}
+
+--- ORIGINAL CONTENT ---
+${content.slice(0,6000)}`);
+      data=parseDPP(raw);
+    }
+    if(!data)throw new Error('AI did not return valid question data. Check the console AI raw response, then try again or paste cleaner text from the PDF.');
+    if(!data.questions?.length)throw new Error('No MCQ questions could be extracted. Ensure your input has multiple-choice questions.');
+
+    st.questions=data.questions.map((q,i)=>({...q,id:i+1}));
+    st.dppTitle=data.name||data.title||(fname?fname.replace('.pdf',''):'Custom DPP');
+    st.answers={};st.bookmarks=new Set();st.currentQ=0;st.submitted=false;
+
+    setLoad(`Saving "${st.dppTitle}"…`,88);
+    const savedId=await saveDPP(st.dppTitle,data.subject||'Other',st.questions,st.dppTitle);
+    st.currentDPPId=savedId;
+
+    setLoad('Ready! Starting quiz…',100);
+    setTimeout(()=>{
+      // update sidebar active
+      document.querySelectorAll('.dpp-item').forEach(el=>el.classList.toggle('active',el.dataset.id===savedId));
+      const ex=document.getElementById('typing-msg');if(ex)ex.remove();
+      addBot(`Created <strong>${esc(st.dppTitle)}</strong> - ${st.questions.length} questions. Saved to your DPPs.`);
+      document.getElementById('sendbtn').disabled=false;
+      startQuiz();
+    },600);
+
+  }catch(e){
+    showView('home');
+    document.getElementById('sendbtn').disabled=false;
+    const ex=document.getElementById('typing-msg');if(ex)ex.remove();
+    addBot(`Error: ${e.message}`);
+  }
+}
+
+function setLoad(msg,pct){
+  document.getElementById('ld-step').textContent=msg;
+  document.getElementById('ld-fill').style.width=pct+'%';
+}
+
+/* ══ QUIZ ENGINE ══ */
+function startQuiz(){
+  document.getElementById('qtitle').textContent=st.dppTitle;
+  st.timer=0;
+  clearInterval(st.timerInt);
+  st.timerInt=setInterval(()=>{
+    st.timer++;
+    const h=String(Math.floor(st.timer/3600)).padStart(2,'0');
+    const m=String(Math.floor((st.timer%3600)/60)).padStart(2,'0');
+    const s=String(st.timer%60).padStart(2,'0');
+    document.getElementById('timerdisp').textContent=`${h}:${m}:${s}`;
+  },1000);
+  showView('quiz');
+  renderQ();renderGrid();
+}
+
+function renderQ(){
+  if(!st.questions.length)return;
+  const q=st.questions[st.currentQ];
+  document.getElementById('qprog').textContent=`${st.currentQ+1} / ${st.questions.length}`;
+
+  // Question card
+  const qcard=document.getElementById('qcard');
+  qcard.innerHTML=`
+    <div class="qcard-top">
+      <div class="qnum">${q.id}</div>
+      <span class="dbadge d${(q.difficulty||'M')[0]}">${q.difficulty||'MEDIUM'}</span>
+      <span class="subj-pill">${q.subject||'General'}</span>
+      <div class="qcard-right">
+        <button class="iico ${st.bookmarks.has(st.currentQ)?'bk':''}" onclick="toggleBk(${st.currentQ})" title="Bookmark">Mark</button>
+      </div>
+    </div>
+    <div class="qtxt">${convertMathToLatex(q.question)}</div>
+  `;
+  renderMath(qcard);
+
+  // Options
+  const optsCont=document.getElementById('opts');
+  optsCont.innerHTML='';
+  ['A','B','C','D'].forEach((lbl,idx)=>{
+    if(!q.options[lbl])return;
+    const ua=st.answers[st.currentQ];
+    let cls='';
+    if(st.submitted){
+      if(lbl===q.correct)cls='iscor';
+      else if(ua===lbl)cls='iswrg';
+    } else {
+      if(ua===lbl)cls='sel';
+    }
+    const row=document.createElement('div');
+    row.className=`opt ${cls}`;
+    row.onclick=()=>pickOpt(lbl);
+    row.innerHTML=`
+      <div class="on">${idx+1}</div>
+      <div class="ol">${lbl}</div>
+      <div class="ot">${convertMathToLatex(q.options[lbl])}</div>
+      <div class="ora"><div class="ora-d"></div></div>
+    `;
+    optsCont.appendChild(row);
+    renderMath(row);
+  });
+
+  document.getElementById('prevbtn').disabled=st.currentQ===0;
+  const isLast=st.currentQ===st.questions.length-1;
+  const nb=document.getElementById('nextbtn');
+  nb.textContent=isLast?'Finish':'Next';
+}
+
+function pickOpt(lbl){
+  if(st.submitted)return;
+  st.answers[st.currentQ]=lbl;
+  renderQ();renderGrid();updateStats();
+}
+function toggleBk(idx){
+  st.bookmarks.has(idx)?st.bookmarks.delete(idx):st.bookmarks.add(idx);renderQ();
+}
+function prevQ(){if(st.currentQ>0){st.currentQ--;renderQ();renderGrid();}}
+function nextQ(){
+  if(st.currentQ<st.questions.length-1){st.currentQ++;renderQ();renderGrid();}
+  else submitQuiz();
+}
+function goToQ(idx){st.currentQ=idx;renderQ();renderGrid();}
+
+function renderGrid(){
+  const g=document.getElementById('qgrid');g.innerHTML='';
+  st.questions.forEach((_,i)=>{
+    const el=document.createElement('div');
+    let cls='qgi';
+    if(i===st.currentQ)cls+=' cur';
+    else if(st.answers[i]){
+      if(st.submitted)cls+=st.answers[i]===st.questions[i].correct?' ans':' wng';
+      else cls+=' ans';
+    }
+    el.className=cls;el.textContent=i+1;
+    el.onclick=()=>goToQ(i);g.appendChild(el);
+  });
+  updateStats();
+}
+
+function updateStats(){
+  const total=st.questions.length;
+  const ans=Object.keys(st.answers).length;
+  let cor=0,wrg=0;
+  if(st.submitted){
+    st.questions.forEach((q,i)=>{
+      if(st.answers[i]===q.correct)cor++;
+      else if(st.answers[i])wrg++;
+    });
+  }
+  document.getElementById('s-cor').textContent=st.submitted?cor:'-';
+  document.getElementById('s-wrg').textContent=st.submitted?wrg:'-';
+  document.getElementById('s-skp').textContent=total-ans;
+}
+
+async function submitQuiz(){
+  if(st.submitted){showResults();return;}
+  const unanswered=st.questions.length-Object.keys(st.answers).length;
+  if(unanswered>0&&!confirm(`${unanswered} question${unanswered>1?'s':''} unanswered. Submit anyway?`))return;
+  st.submitted=true;
+  clearInterval(st.timerInt);
+  renderQ();renderGrid();updateStats();
+  setTimeout(showResults,700);
+}
+
+function backFromQuiz(){
+  if(st.submitted||confirm('Go back? Progress will be lost.')){
+    clearInterval(st.timerInt);
+    st.submitted=false;st.answers={};
+    showView('home');
+  }
+}
+
+/* ══ RESULTS ══ */
+function showResults(){
+  showView('results');
+  const total=st.questions.length;
+  let cor=0,wrg=0,skp=0;
+  st.questions.forEach((q,i)=>{
+    if(st.answers[i]===q.correct)cor++;
+    else if(st.answers[i])wrg++;
+    else skp++;
+  });
+  const pct=Math.round(cor/total*100);
+  const grade=pct>=80?'Excellent':pct>=60?'Well done':pct>=40?'Keep practicing':'Needs revision';
+
+  // Score ring
+  const circ=251.2,offset=circ-(pct/100*circ);
+  document.getElementById('shero').innerHTML=`
+    <div class="sring">
+      <svg class="sring-svg" viewBox="0 0 100 100">
+        <circle class="sring-track" cx="50" cy="50" r="40"/>
+        <circle class="sring-fill" cx="50" cy="50" r="40" id="ring-fill" style="stroke-dashoffset:${circ}"/>
+      </svg>
+      <div class="sring-pct" id="ring-pct">0%</div>
+      <div class="sring-lbl">Score</div>
+    </div>
+    <div style="flex:1">
+      <div class="sgrade">${grade}</div>
+      <div class="ssub">${esc(st.dppTitle)} · ${fmtTime(st.timer)}</div>
+      <div class="sstats" style="margin-top:16px">
+        <div class="ss sc"><div class="ss-n">${cor}</div><div class="ss-l">Correct</div></div>
+        <div class="ss sw"><div class="ss-n">${wrg}</div><div class="ss-l">Wrong</div></div>
+        <div class="ss sk"><div class="ss-n">${skp}</div><div class="ss-l">Skipped</div></div>
+        <div class="ss st"><div class="ss-n">${total}</div><div class="ss-l">Total</div></div>
+      </div>
+    </div>
+  `;
+
+  // Animate ring
+  setTimeout(()=>{
+    document.getElementById('ring-fill').style.strokeDashoffset=offset;
+    let n=0;const iv=setInterval(()=>{
+      n=Math.min(n+2,pct);
+      document.getElementById('ring-pct').textContent=n+'%';
+      if(n>=pct)clearInterval(iv);
+    },20);
+  },200);
+
+  renderSolns('all');
+}
+
+function filterSoln(type,btn){
+  document.querySelectorAll('.sfbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderSolns(type);
+}
+
+function renderSolns(filter){
+  const list=document.getElementById('soln-list');list.innerHTML='';
+  st.questions.forEach((q,i)=>{
+    const ua=st.answers[i];
+    const isCor=ua===q.correct;
+    const isWrg=ua&&!isCor;
+    const isSkp=!ua;
+    const status=isCor?'cor':isWrg?'wrg':'skp';
+    if(filter!=='all'&&filter!==status)return;
+    const card=document.createElement('div');
+    card.className=`sc-card ${status}`;
+    card.innerHTML=`
+      <div class="sc-head" onclick="this.closest('.sc-card').classList.toggle('open')">
+        <div class="sc-qn">${i+1}</div>
+        <div class="sc-qtxt">${convertMathToLatex(q.question)}</div>
+        <div class="sc-st">${isCor?'Correct':isWrg?'Wrong':'Skipped'}</div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-opts">
+          ${['A','B','C','D'].filter(l=>q.options[l]).map(l=>`
+            <div class="sc-opt ${l===q.correct?'is-c':l===ua?'is-w':''}">
+              <span class="sc-ol">${l}</span>
+              <span>${convertMathToLatex(q.options[l])}</span>
+              <span class="sc-oi">${l===q.correct?'Correct':l===ua?'Wrong':''}</span>
+            </div>`).join('')}
+        </div>
+        <div class="sc-sol">
+          <div class="sc-sol-lbl">Solution</div>
+          ${convertMathToLatex(q.solution||`Correct answer is ${q.correct}: ${q.options[q.correct]||''}`)}
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+    renderMath(card);
+  });
+  if(!list.children.length)list.innerHTML='<div style="padding:32px;text-align:center;color:var(--t3);font-size:14px">No questions in this category.</div>';
+}
+
+function fmtTime(s){
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  return h>0?`${h}h ${m}m`:`${m}m ${sec}s`;
+}
+</script>
+</body>
+</html>
+
+
